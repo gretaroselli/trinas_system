@@ -1,0 +1,9 @@
+[
+{"category": "Ulam with Rice", "icon": "🍛", "options": [["1 rice", 75], ["2 rice", 85]], "items": [{"name": "Pork Barbecue (2 sticks)"}, {"name": "Sweet Chicken Teriyaki"}, {"name": "Spicy Chicken Curry w/ Egg"}, {"name": "Chicken Adobo w/ Egg"}, {"name": "Liempo Inihaw"}, {"name": "Tonkatsu Porkchop"}, {"name": "Chicken Fillet"}, {"name": "Fried Chicken"}, {"name": "Pork Steak"}, {"name": "Menudo Giniling"}, {"name": "Chopsuey"}, {"name": "Ginataang Calabasa"}, {"name": "Sinigang"}, {"name": "Bicol Express"}]},
+{"category": "Sizzling Sisig", "icon": "🍳", "options": [["1 rice", 75], ["2 rice", 85]], "items": [{"name": "Pork Sisig"}, {"name": "Beef Sisig"}, {"name": "Liempo Sisig"}, {"name": "BBQ Sisig"}, {"name": "Chicken Sisig"}, {"name": "Bangus Sisig"}]},
+{"category": "Chicken Pops", "icon": "🍗", "options": [["Buffalo", 45], ["Teriyaki", 45], ["Lemon", 45], ["Cheesy Mayo", 45], ["Garlic Mayo", 45], ["Gravy", 45]], "items": [{"name": "Chicken Pops with Rice"}]},
+{"category": "Rice Toppings", "icon": "🍚", "price": 45, "items": [{"name": "Rice Topping"}]},
+{"category": "French Fries", "icon": "🍟", "options": [["Seaweed", 50], ["Sweet Corn", 50], ["Honey Butter", 50], ["Honey Mustard", 50], ["Honey Sriracha", 50], ["Nacho Cheese", 50], ["Jalapeno Cheesy", 50], ["Garlic Parmesan", 50], ["Smokey BBQ", 50], ["Pizza", 50]], "items": [{"name": "French Fries"}]},
+{"category": "Snacks", "icon": "🍢", "items": [{"name": "Kwek Kwek"}, {"name": "Cheese Stick"}, {"name": "Corndog"}, {"name": "Sharksfin"}, {"name": "Dynamite"}]},
+{"category": "Drinks", "icon": "🥤", "items": [{"name": "Iced Coffee"}, {"name": "Cucumber"}, {"name": "Blue Lemonade"}, {"name": "Ice Tea"}, {"name": "Choco"}, {"name": "Lychee Lemon"}, {"name": "Fresh Lemon"}, {"name": "Orange"}, {"name": "Bottled Water", "price": 20}]}
+]
