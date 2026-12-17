@@ -4,6 +4,17 @@ const KIOSK = 'kiosk' in document.body.dataset;   // walk-in screen (kiosk.html)
 const peso = n => '₱' + n.toFixed(2);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
+const ico = {
+  back: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`,
+  forward: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`,
+  utensils: `<svg class="ico-hero" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`,
+  bag: `<svg class="ico-choice" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+  dinein: `<svg class="ico-choice" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20"/><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 6v4"/><path d="M10 6h4"/></svg>`,
+  search: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  cart: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
+  plus: `<svg class="ico-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`
+};
+
 // Saved pass so the customer can reopen the page on arrival
 const store = {
   get() { try { return JSON.parse(localStorage.getItem('trinasPass')); } catch { return null; } },
@@ -46,7 +57,7 @@ const niceDate = d => new Date(d + 'T00:00').toLocaleDateString('en-PH', { weekd
 // 1. Welcome
 function welcome() {
   show(`<section class="hero">
-    <div class="logo">🍽️</div>
+    <div class="logo">${ico.utensils}</div>
     <h1>PUP Trinas<br>Food Service</h1>
     <p>${KIOSK ? 'Order here and get your queue number' : 'Order ahead and skip the lunch line!'}</p>
     <button id="start">${KIOSK ? 'Tap to Order' : 'Tap to Pre-Order'}</button>
@@ -61,9 +72,9 @@ function mode() {
   if (KIOSK) {
     show(`<section class="page">
       <h2>How are you dining?</h2>
-      <button class="choice" data-mode="dinein"><i>🪑</i><div><b>Dine In</b><span>Eat at our stall</span></div></button>
-      <button class="choice" data-mode="takeout"><i>🥡</i><div><b>Take-Out</b><span>Pick up and go</span></div></button>
-      <button class="back">← Back</button>
+      <button class="choice" data-mode="dinein"><i>${ico.dinein}</i><div><b>Dine In</b><span>Eat at our stall</span></div></button>
+      <button class="choice" data-mode="takeout"><i>${ico.bag}</i><div><b>Take-Out</b><span>Pick up and go</span></div></button>
+      <button class="back">${ico.back} Back</button>
     </section>`);
     on('.choice', 'click', el => { order.mode = el.dataset.mode; showMenu(); });
     on('.back', 'click', welcome);
@@ -71,9 +82,9 @@ function mode() {
   }
   show(`<section class="page">
     <h2>How do you want your order?</h2>
-    <button class="choice" data-mode="pickup"><i>🥡</i><div><b>Pre-Order for Pick-Up</b><span>Order ahead, grab and go</span></div></button>
-    <button class="choice" data-mode="dinein"><i>🪑</i><div><b>Reserve for Dine-In</b><span>Order ahead and join the queue on arrival</span></div></button>
-    <button class="back">← Back</button>
+    <button class="choice" data-mode="pickup"><i>${ico.bag}</i><div><b>Pre-Order for Pick-Up</b><span>Order ahead, grab and go</span></div></button>
+    <button class="choice" data-mode="dinein"><i>${ico.dinein}</i><div><b>Reserve for Dine-In</b><span>Order ahead and join the queue on arrival</span></div></button>
+    <button class="back">${ico.back} Back</button>
   </section>`);
   on('.choice', 'click', el => { order.mode = el.dataset.mode; schedule(); });
   on('.back', 'click', welcome);
@@ -99,7 +110,7 @@ async function schedule() {
     ${dine
       ? `<label>Party size<input name="party_size" type="number" min="1" max="12" value="${order.party_size}"></label>`
       : `<label class="check"><input name="join_queue" type="checkbox" ${order.join_queue ? 'checked' : ''}> Also join the queue on arrival</label>`}
-    <div class="row"><button type="button" class="btn">← Back</button><button class="btn primary">Browse Menu →</button></div>
+    <div class="row"><button type="button" class="btn">${ico.back} Back</button><button class="btn primary">Browse Menu ${ico.forward}</button></div>
   </form>`);
   const form = app.querySelector('form');
   const save = () => {
@@ -126,12 +137,12 @@ async function showMenu() {
   try { menu = await api('/api/menu'); } catch (e) { return toast(e.message); }
   show(`<header>
       <div class="top"><span class="brand">PUP Trinas</span><span class="badge">${order.mode === 'dinein' ? 'Dine In' : KIOSK ? 'Take-Out' : 'Pick-Up'}</span></div>
-      <input id="search" type="search" placeholder="🔍 Search menu items..." aria-label="Search menu items" value="${esc(search)}">
+      <div class="search-wrap">${ico.search}<input id="search" type="search" placeholder="Search menu items..." aria-label="Search menu items" value="${esc(search)}"></div>
       <div class="tabs">${[{ id: 0, name: 'All' }, ...menu.categories].map(c =>
         `<button data-cat="${c.id}" class="${c.id === category ? 'on' : ''}">${esc(c.name)}</button>`).join('')}</div>
     </header>
     <div class="grid"></div>
-    <footer><button class="btn" id="back">← Back</button><button class="btn" id="cart"></button><button class="btn primary" id="checkout">CHECKOUT</button></footer>`);
+    <footer><button class="btn" id="back">${ico.back} Back</button><button class="btn" id="cart"></button><button class="btn primary" id="checkout">CHECKOUT</button></footer>`);
   on('#search', 'input', el => { search = el.value; grid(); });
   on('.tabs button', 'click', el => {
     category = Number(el.dataset.cat);
@@ -151,8 +162,8 @@ function grid() {
     const prices = p.options.map(o => o[1]);
     const label = !p.available ? 'Not available' : (new Set(prices).size > 1 ? 'from ' : '') + peso(p.price);
     return `<button class="card" data-id="${p.id}" ${p.available ? '' : 'disabled'}><i>${p.icon.startsWith('/static/uploads/') ? `<img src="${esc(p.icon)}" alt="">` : esc(p.icon)}</i><b>${esc(p.name)}${p.contents.length ? `<small>${esc(p.contents.join(', '))}</small>` : ''}</b>
-      <span>${label}${p.available ? '<em>+</em>' : ''}</span></button>`;
-  }).join('') || '<p class="empty">🔍<br>No items found</p>';
+      <span>${label}${p.available ? `<em>${ico.plus}</em>` : ''}</span></button>`;
+  }).join('') || `<p class="empty">${ico.search}<br>No items found</p>`;
   app.querySelectorAll('.card').forEach(el => el.onclick = () => {
     const p = menu.products.find(x => x.id === Number(el.dataset.id));
     p.options.length ? choose(p, option => add(p, option)) : add(p, '');
@@ -161,7 +172,7 @@ function grid() {
 }
 
 function updateCart() {
-  app.querySelector('#cart').textContent = `🛒 ${count()} · ${peso(total())}`;
+  app.querySelector('#cart').innerHTML = `${ico.cart} <span>${count()} · ${peso(total())}</span>`;
   app.querySelector('#checkout').disabled = !cart.length;
 }
 
@@ -200,7 +211,7 @@ function summary() {
     <label>Notes for the kitchen (optional)<textarea maxlength="200" rows="2">${esc(order.notes)}</textarea></label>
     <div class="row total"><span>Total</span><span>${peso(total())}</span></div>
   </section>
-  <footer><button class="btn" id="back">← Menu</button><button class="btn primary" id="pay">Proceed to Pay</button></footer>`);
+  <footer><button class="btn" id="back">${ico.back} Menu</button><button class="btn primary" id="pay">Proceed to Pay</button></footer>`);
   on('textarea', 'input', el => order.notes = el.value);
   on('[data-act]', 'click', el => {
     const i = Number(el.dataset.i), line = cart[i], act = el.dataset.act;
@@ -231,7 +242,7 @@ function payment() {
     </div>
     <div class="box"><label class="check"><input type="radio" name="pay" value="counter"> Pay at counter (cash/card)</label></div>
   </section>
-  <footer><button class="btn" id="back">← Back</button><button class="btn primary" id="confirm">CONFIRM ORDER</button></footer>`);
+  <footer><button class="btn" id="back">${ico.back} Back</button><button class="btn primary" id="confirm">CONFIRM ORDER</button></footer>`);
   const sync = () => {
     app.querySelector(`[value=${order.payment}]`).checked = true;
     app.querySelector('#online').hidden = order.payment !== 'online';
