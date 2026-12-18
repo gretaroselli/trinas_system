@@ -49,8 +49,8 @@ def db(write=False):
 def init_db():
     con = sqlite3.connect(DB)
     con.executescript((BASE / "schema.sql").read_text(encoding="utf-8"))
+    menu = json.loads((BASE / "menu.json").read_text(encoding="utf-8"))
     if not con.execute("SELECT 1 FROM product").fetchone():
-        menu = json.loads((BASE / "menu.json").read_text(encoding="utf-8"))
         t = stamp()
         # placeholder owner for the menu rows; '!' means this account cannot log in
         con.execute("INSERT OR IGNORE INTO admin VALUES (1,'Stall Admin','owner','admin@example.com','!',?,?)", (t, t))
@@ -64,8 +64,18 @@ def init_db():
                     price = options[0][1]
                 con.execute("""INSERT INTO product(product_name,unit_price,options,image_url,is_available,
                                category_id,admin_id,created_at,updated_at) VALUES (?,?,?,?,?,?,1,?,?)""",
-                            (item["name"], price or 0, json.dumps(options), cat["icon"],
+                            (item["name"], price or 0, json.dumps(options), item.get("image", cat["icon"]),
                              int(price is not None), cid, t, t))
+    else:
+        # Sync item "image" paths from menu.json into existing DB rows (without overwriting admin uploads)
+        t = stamp()
+        for cat in menu:
+            for item in cat["items"]:
+                if item.get("image"):
+                    con.execute("""UPDATE product SET image_url=?, updated_at=?
+                                   WHERE product_name=? AND image_url NOT LIKE '/static/uploads/%'
+                                     AND image_url!=?""",
+                                (item["image"], t, item["name"], item["image"]))
     con.commit()
     con.close()
 

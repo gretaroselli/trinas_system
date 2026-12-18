@@ -1,8 +1,13 @@
 const app = document.getElementById('app');
 const picker = document.getElementById('picker');
 const KIOSK = 'kiosk' in document.body.dataset;   // walk-in screen (kiosk.html)
+const QR_IMAGE = '/static/images/qr-payment.avif';
 const peso = n => '₱' + n.toFixed(2);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const isImg = s => /^\/static\/(images|uploads)\//.test(s || '');
+const media = (icon, alt = '') => isImg(icon)
+  ? `<img src="${esc(icon)}" alt="${esc(alt)}">`
+  : `<i class="emoji" aria-hidden="true">${esc(icon)}</i>`;
 
 const ico = {
   back: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`,
@@ -161,8 +166,10 @@ function grid() {
   app.querySelector('.grid').innerHTML = list.map(p => {
     const prices = p.options.map(o => o[1]);
     const label = !p.available ? 'Not available' : (new Set(prices).size > 1 ? 'from ' : '') + peso(p.price);
-    return `<button class="card" data-id="${p.id}" ${p.available ? '' : 'disabled'}><i>${p.icon.startsWith('/static/uploads/') ? `<img src="${esc(p.icon)}" alt="">` : esc(p.icon)}</i><b>${esc(p.name)}${p.contents.length ? `<small>${esc(p.contents.join(', '))}</small>` : ''}</b>
-      <span>${label}${p.available ? `<em>${ico.plus}</em>` : ''}</span></button>`;
+    return `<button class="card" data-id="${p.id}" ${p.available ? '' : 'disabled'}>
+      <span class="card-media">${media(p.icon, p.name)}${p.available ? `<em>${ico.plus}</em>` : ''}</span>
+      <span class="card-body"><b>${esc(p.name)}${p.contents.length ? `<small>${esc(p.contents.join(', '))}</small>` : ''}</b>
+        <span class="price">${label}</span></span></button>`;
   }).join('') || `<p class="empty">${ico.search}<br>No items found</p>`;
   app.querySelectorAll('.card').forEach(el => el.onclick = () => {
     const p = menu.products.find(x => x.id === Number(el.dataset.id));
@@ -204,9 +211,20 @@ function summary() {
     ${cart.map((l, i) => {
       const p = menu.products.find(x => x.id === l.id);
       return `<div class="line">
-        <div class="row"><b>${esc(l.name)}${l.option ? ` <span class="muted">(${esc(l.option)})</span>` : ''}</b><b>${peso(l.price * l.qty)}</b></div>
-        <div class="qty"><button data-act="less" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-act="more" data-i="${i}" aria-label="More">+</button>
-        ${p.options.length ? `<button data-act="edit" data-i="${i}">Edit</button>` : ''}<button data-act="remove" data-i="${i}">Remove</button></div></div>`;
+        <div class="thumb">${media(p?.icon || '🍽️', l.name)}</div>
+        <div class="line-info">
+          <b>${esc(l.name)}${l.option ? ` <span class="muted">(${esc(l.option)})</span>` : ''}</b>
+          <span class="muted unit">${peso(l.price)} each</span>
+          <div class="line-actions">
+            <button data-act="remove" data-i="${i}">Remove</button>
+            ${p?.options.length ? `<button data-act="edit" data-i="${i}">Edit</button>` : ''}
+          </div>
+        </div>
+        <div class="line-side">
+          <b class="line-price">${peso(l.price * l.qty)}</b>
+          <div class="qty"><button data-act="less" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-act="more" data-i="${i}" aria-label="More">+</button></div>
+        </div>
+      </div>`;
     }).join('')}
     <label>Notes for the kitchen (optional)<textarea maxlength="200" rows="2">${esc(order.notes)}</textarea></label>
     <div class="row total"><span>Total</span><span>${peso(total())}</span></div>
@@ -237,7 +255,8 @@ function payment() {
     <div class="row total"><span>Items: ${count()}</span><span>Total: ${peso(total())}</span></div>
     <div class="box">
       <label class="check"><input type="radio" name="pay" value="online"> Pay online (scan QR)</label>
-      <div id="online" class="box"><div class="qr">DEMO QR<br>no real payment</div>
+      <div id="online" class="box"><div class="qr"><img src="${QR_IMAGE}" alt="Payment QR code"></div>
+        <p class="center muted qr-note">Scan QR to pay (demo — no real payment)</p>
         <label>Reference #<input id="ref" maxlength="30" placeholder="1234567890" value="${esc(order.reference)}"></label></div>
     </div>
     <div class="box"><label class="check"><input type="radio" name="pay" value="counter"> Pay at counter (cash/card)</label></div>
