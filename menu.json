@@ -8,10 +8,10 @@
       {"name": "Sweet Chicken Teriyaki", "image": "/static/images/sweet-chicken-teriyaki.jpeg"},
       {"name": "Spicy Chicken Curry w/ Egg", "image": "/static/images/spicy-chicken-curry-w-egg.jpeg"},
       {"name": "Chicken Adobo w/ Egg", "image": "/static/images/chicken-adobo-w-egg.jpeg"},
-      {"name": "Liempo Inihaw"},
+      {"name": "Liempo Inihaw", "image": "/static/images/liempo-inihaw.jpeg"},
       {"name": "Tonkatsu Porkchop", "image": "/static/images/tonkatsu-porkchop.jpeg"},
       {"name": "Chicken Fillet", "image": "/static/images/chicken-fillet.jpeg"},
-      {"name": "Fried Chicken"},
+      {"name": "Fried Chicken", "image": "/static/images/fried-chicken.jpeg"},
       {"name": "Pork Steak", "image": "/static/images/pork-steak.jpeg"},
       {"name": "Menudo Giniling", "image": "/static/images/menudo-giniling.jpeg"},
       {"name": "Chopsuey", "image": "/static/images/chopsuey.jpeg"},
@@ -54,33 +54,33 @@
     "icon": "🍟",
     "options": [["Seaweed", 50], ["Sweet Corn", 50], ["Honey Butter", 50], ["Honey Mustard", 50], ["Honey Sriracha", 50], ["Nacho Cheese", 50], ["Jalapeno Cheesy", 50], ["Garlic Parmesan", 50], ["Smokey BBQ", 50], ["Pizza", 50]],
     "items": [
-      {"name": "French Fries"}
+      {"name": "French Fries", "image": "/static/images/french-fries.jpeg"}
     ]
   },
   {
     "category": "Snacks",
     "icon": "🍢",
     "items": [
-      {"name": "Kwek Kwek"},
-      {"name": "Cheese Stick"},
-      {"name": "Corndog"},
-      {"name": "Sharksfin"},
-      {"name": "Dynamite"}
+      {"name": "Kwek Kwek", "image": "/static/images/kwek-kwek.jpeg"},
+      {"name": "Cheese Stick", "image": "/static/images/cheesestick.jpeg"},
+      {"name": "Corndog", "image": "/static/images/corndog.jpeg"},
+      {"name": "Sharksfin", "image": "/static/images/sharksfin.jpeg"},
+      {"name": "Dynamite", "image": "/static/images/dynamite.jpeg"}
     ]
   },
   {
     "category": "Drinks",
     "icon": "🥤",
     "items": [
-      {"name": "Iced Coffee"},
-      {"name": "Cucumber"},
-      {"name": "Blue Lemonade"},
-      {"name": "Ice Tea"},
-      {"name": "Choco"},
-      {"name": "Lychee Lemon"},
-      {"name": "Fresh Lemon"},
-      {"name": "Orange"},
-      {"name": "Bottled Water", "price": 20}
+      {"name": "Iced Coffee", "image": "/static/images/iced-coffee.jpeg"},
+      {"name": "Cucumber", "image": "/static/images/cucumber.jpeg"},
+      {"name": "Blue Lemonade", "image": "/static/images/blue-lemonade.jpeg"},
+      {"name": "Ice Tea", "image": "/static/images/iced-tea.jpeg"},
+      {"name": "Choco", "image": "/static/images/choco.jpeg"},
+      {"name": "Lychee Lemon", "image": "/static/images/lychee-lemon.jpeg"},
+      {"name": "Fresh Lemon", "image": "/static/images/lemon.jpeg"},
+      {"name": "Orange", "image": "/static/images/orange.jpeg"},
+      {"name": "Bottled Water", "price": 20, "image": "/static/images/water.jpeg"}
     ]
   }
 ]
