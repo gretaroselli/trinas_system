@@ -62,10 +62,11 @@ def init_db():
                 price = item.get("price", cat.get("price"))
                 if price is None and options:
                     price = options[0][1]
+                avail = item.get("available", cat.get("available", price is not None))
                 con.execute("""INSERT INTO product(product_name,unit_price,options,image_url,is_available,
                                category_id,admin_id,created_at,updated_at) VALUES (?,?,?,?,?,?,1,?,?)""",
                             (item["name"], price or 0, json.dumps(options), item.get("image", cat["icon"]),
-                             int(price is not None), cid, t, t))
+                             int(bool(avail)), cid, t, t))
     else:
         # Sync item "image" paths from menu.json into existing DB rows (without overwriting admin uploads)
         t = stamp()

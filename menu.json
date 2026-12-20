@@ -60,6 +60,8 @@
   {
     "category": "Snacks",
     "icon": "🍢",
+    "price": 20,
+    "available": false,
     "items": [
       {"name": "Kwek Kwek", "image": "/static/images/kwek-kwek.jpeg"},
       {"name": "Cheese Stick", "image": "/static/images/cheesestick.jpeg"},
@@ -71,6 +73,7 @@
   {
     "category": "Drinks",
     "icon": "🥤",
+    "price": 25,
     "items": [
       {"name": "Iced Coffee", "image": "/static/images/iced-coffee.jpeg"},
       {"name": "Cucumber", "image": "/static/images/cucumber.jpeg"},
